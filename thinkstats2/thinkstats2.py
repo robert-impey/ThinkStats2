@@ -2829,7 +2829,9 @@ class FixedWidthVariables(object):
                              colspecs=self.colspecs, 
                              names=self.names,
                              **options)
-        return df
+        # Consolidate single-column blocks returned by read_fwf to avoid
+        # fragmentation PerformanceWarnings when callers add new columns.
+        return df.copy()
 
 
 def ReadStataDct(dct_file, **options):
