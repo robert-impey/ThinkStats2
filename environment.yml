@@ -6,6 +6,7 @@ dependencies:
 - conda-lock
 - python=3.12
 - jupyter
+- jupyterlab
 - matplotlib
 - numpy
 - pandas
